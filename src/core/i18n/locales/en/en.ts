@@ -79,6 +79,7 @@ export const en = {
   friendshipShort: 'OT Fr',
   game: 'Game',
   gender: 'Gender',
+  genderFromDvsHint: 'In Gen 1-2 the gender comes from the Attack DV.',
   reroll: 'Reroll',
   saveLanguageInferredHint:
     "Gen 1-3 saves don't store their language. pkmedit detects it and remembers your choice for this file; a change applies when you reopen or export it.",

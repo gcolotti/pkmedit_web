@@ -93,6 +93,27 @@ describe('PokemonApi', () => {
     })
   })
 
+  it('previewRerollPid forwards the draft payload so unsaved Pokémon can be rerolled', async () => {
+    let receivedBody: unknown = null
+    server.use(
+      http.post(
+        '*/api/saves/:id/pokemon/:slotId/preview/reroll-pid',
+        async ({ request }) => {
+          receivedBody = await request.json()
+          return HttpResponse.json({})
+        },
+      ),
+    )
+    await make().previewRerollPid('ses-1', 'box-0-0', {
+      preserveGender: false,
+      preserveNature: false,
+      preserveAbility: false,
+      preserveShiny: false,
+      pokemon: { species: 132 },
+    })
+    expect(receivedBody).toMatchObject({ pokemon: { species: 132 } })
+  })
+
   it('checkDraft POSTs { allowIllegalChanges, changes } to /api/saves/:id/legality/check-draft', async () => {
     let receivedBody: unknown = null
     server.use(

@@ -52,6 +52,9 @@ export class PokemonApi {
       preserveAbility: boolean
       preserveShiny: boolean
       desiredGender?: number | null
+      // Current draft, so the reroll applies to unsaved edits and to Pokémon
+      // created on a slot that is still empty in the save.
+      pokemon?: unknown
     },
   ): Promise<PokemonDetail> {
     return this.requestJson(

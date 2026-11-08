@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  isGameBoyFormat,
   isPla,
   restrictMovesToLegal,
   supportsAlpha,
@@ -50,6 +51,14 @@ describe('gameRules', () => {
     it('is false for non-PLA versions', () => {
       expect(restrictMovesToLegal(46)).toBe(false)
       expect(restrictMovesToLegal(48)).toBe(false)
+    })
+  })
+
+  describe('isGameBoyFormat', () => {
+    it('is true only for the Stat Exp (Gen 1-2) formats', () => {
+      expect(isGameBoyFormat({ effortKind: 'statExp' })).toBe(true)
+      expect(isGameBoyFormat({ effortKind: 'ev' })).toBe(false)
+      expect(isGameBoyFormat({ effortKind: 'av' })).toBe(false)
     })
   })
 })

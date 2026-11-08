@@ -29,7 +29,9 @@ export function EncounterPreviewPanel({
       [
         [t('game'), preview.entry.versionName],
         [t('level'), `${preview.entry.levelMin}-${preview.entry.levelMax}`],
-        [t('shiny'), preview.entry.shiny ? t('yes') : t('no')],
+        // The generated Pokémon, not the encounter: random-shiny encounters
+        // come out shiny when the search asks for it.
+        [t('shiny'), preview.pokemon.summary.shiny ? t('yes') : t('no')],
         [t('egg'), preview.entry.egg ? t('yes') : t('no')],
         [
           t('metLocation'),
