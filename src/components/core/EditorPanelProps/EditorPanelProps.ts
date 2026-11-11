@@ -71,8 +71,10 @@ export interface EditorPanelProps {
   pokemonEditorTab: EditorTab
   pokemonClipboard: PokemonDetail | null
   saveGameVersion: number
+  saveGeneration: number
   saveTrainer: TrainerInfo | null
   onSpeciesChange: (species: number, speciesName: string) => void
+  onShinyChange: (shiny: boolean) => Promise<PokemonDetail | null>
   onTrainerChange: (trainer: TrainerInfo) => void
   selectedSlotId: string | null
   selectedLegality: SlotLegalityState | null

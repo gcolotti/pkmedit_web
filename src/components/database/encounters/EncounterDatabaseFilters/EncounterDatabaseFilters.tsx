@@ -3,11 +3,10 @@ import { Search } from 'lucide-react'
 import type { EncounterDatabaseSearchRequest } from '../../../../core/types/database/database'
 import type { EncounterDatabaseFiltersProps } from '../../../../core/types/databaseFilters/databaseFilters'
 import { MoveFilterGrid } from '../../../pokemon/moves/MoveFilterGrid/MoveFilterGrid'
-import { AnyBooleanSelect } from '../../../ui/AnyBooleanSelect/AnyBooleanSelect'
 import { AnyCatalogSelect } from '../../../ui/catalog-select/AnyCatalogSelect/AnyCatalogSelect'
-import { CatalogSearchCombobox } from '../../../ui/catalog-select/CatalogSearchCombobox/CatalogSearchCombobox'
 import { SmallNumberField } from '../../../ui/SmallNumberField/SmallNumberField'
 import { DatabaseFilterTabs } from '../../DatabaseFilterTabs/DatabaseFilterTabs'
+import { EncounterGeneralFilters } from '../EncounterGeneralFilters/EncounterGeneralFilters'
 import { encounterTypes } from '../encounterTypes/encounterTypes'
 
 export function EncounterDatabaseFilters({
@@ -26,42 +25,17 @@ export function EncounterDatabaseFilters({
     setFilters({ ...filters, criteria: { ...filters.criteria, ...criteria } })
 
   return (
-    <div className="mt-4 grid gap-3">
-      <DatabaseFilterTabs active={activeTab} t={t} onChange={setActiveTab} />
+    <div className="mt-4 grid min-w-0 grid-cols-1 gap-3">
+      <div className="min-w-0 overflow-x-auto">
+        <DatabaseFilterTabs active={activeTab} t={t} onChange={setActiveTab} />
+      </div>
       {activeTab === 'general' ? (
-        <div className="grid gap-3">
-          <CatalogSearchCombobox
-            id="encounter-species"
-            entries={catalogs.species}
-            label={t('species')}
-            clearValue={0}
-            emptyLabel={t('any')}
-            t={t}
-            value={filters.species}
-            onChange={(species) => setFilters({ ...filters, species })}
-          />
-          <AnyCatalogSelect
-            entries={catalogs.versions}
-            label={t('originGame')}
-            t={t}
-            value={filters.version}
-            onChange={(version) => setFilters({ ...filters, version })}
-          />
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
-            <AnyBooleanSelect
-              label={t('shiny')}
-              t={t}
-              value={filters.shiny}
-              onChange={(shiny) => setFilters({ ...filters, shiny })}
-            />
-            <AnyBooleanSelect
-              label={t('egg')}
-              t={t}
-              value={filters.egg}
-              onChange={(egg) => setFilters({ ...filters, egg })}
-            />
-          </div>
-        </div>
+        <EncounterGeneralFilters
+          catalogs={catalogs}
+          filters={filters}
+          t={t}
+          onChange={setFilters}
+        />
       ) : null}
       {activeTab === 'advanced' ? (
         <MoveFilterGrid

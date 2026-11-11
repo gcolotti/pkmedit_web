@@ -10,18 +10,20 @@ const handlerButtonClassName = (active: boolean) =>
   }`
 
 export function DetailsCurrentHandler({
+  disabled = false,
   hasHandler,
   onTrainerChange,
   t,
   trainer,
 }: {
+  disabled?: boolean
   hasHandler: boolean
   onTrainerChange: (trainer: PokemonTrainer) => void
   t: Translator
   trainer: PokemonTrainer
 }) {
   const handlerIssue = useFieldIssue('trainer.currentHandler')
-  const currentHandler = trainer.currentHandler > 0 ? 1 : 0
+  const currentHandler = !disabled && trainer.currentHandler > 0 ? 1 : 0
   const canUseHandlingTrainer = hasHandler || currentHandler === 1
 
   return (
@@ -35,6 +37,7 @@ export function DetailsCurrentHandler({
           aria-label={`${t('currentHandler')}: ${t('ot')}`}
           aria-pressed={currentHandler === 0}
           className={handlerButtonClassName(currentHandler === 0)}
+          disabled={disabled}
           type="button"
           onClick={() => onTrainerChange({ ...trainer, currentHandler: 0 })}
         >
@@ -44,7 +47,7 @@ export function DetailsCurrentHandler({
           aria-label={`${t('currentHandler')}: ${t('ht')}`}
           aria-pressed={currentHandler === 1}
           className={handlerButtonClassName(currentHandler === 1)}
-          disabled={!canUseHandlingTrainer}
+          disabled={disabled || !canUseHandlingTrainer}
           type="button"
           onClick={() => onTrainerChange({ ...trainer, currentHandler: 1 })}
         >

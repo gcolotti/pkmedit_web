@@ -1,12 +1,9 @@
-import { ClipboardPaste, Copy } from 'lucide-react'
 import { memo } from 'react'
 
 import type { PokemonEditorPanelProps } from '../../../core/types/pokemonEditorPanel/pokemonEditorPanel'
-import { supportsAlpha } from '../../../core/utils/gameRules/gameRules'
 import { EditorTabs } from '../../ui/EditorTabs/EditorTabs'
 import { PokemonEditor } from '../PokemonEditor/PokemonEditor'
-import { PokemonHeaderIdentity } from '../PokemonHeaderIdentity/PokemonHeaderIdentity'
-import { PokemonTraitControls } from '../PokemonTraitIndicators/PokemonTraitIndicators'
+import { PokemonEditorHeader } from '../PokemonEditorHeader/PokemonEditorHeader'
 
 export const PokemonEditorPanel = memo(function PokemonEditorPanel({
   activeTab,
@@ -24,8 +21,10 @@ export const PokemonEditorPanel = memo(function PokemonEditorPanel({
   onOpenTypeChart,
   onPastePokemon,
   onSpeciesChange,
+  onShinyChange,
   pokemonClipboard,
   saveGameVersion,
+  saveGeneration,
   saveTrainer,
   selectedSlotId,
   selectedLegality,
@@ -33,62 +32,20 @@ export const PokemonEditorPanel = memo(function PokemonEditorPanel({
   setDraft,
   t,
 }: PokemonEditorPanelProps) {
-  const btnClass =
-    'grid h-9 w-9 place-items-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-50 border-black/15 text-stone-500 hover:bg-black/5 dark:border-white/15 dark:text-stone-400 dark:hover:bg-white/5'
-  const alphaSupported = supportsAlpha(saveGameVersion)
-
-  function updateTrait(trait: 'alpha' | 'shiny', value: boolean) {
-    setDraft((current) => {
-      if (!current) return current
-      const copy = structuredClone(current)
-      if (trait === 'alpha') {
-        copy.cosmetic.alpha = value
-        copy.summary.alpha = value
-      } else {
-        copy.summary.shiny = value
-      }
-      return copy
-    })
-  }
-
   return (
     <div className="contents xl:flex xl:min-h-0 xl:flex-1 xl:flex-col">
-      <div className="flex items-center justify-between gap-3">
-        <PokemonHeaderIdentity slot={draft?.summary ?? null} t={t} />
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5">
-            <button
-              aria-label={t('copyPokemon')}
-              className={btnClass}
-              disabled={!draft}
-              title={t('copyPokemon')}
-              type="button"
-              onClick={onCopyPokemon}
-            >
-              <Copy aria-hidden="true" size={16} />
-            </button>
-            <button
-              aria-label={t('pastePokemon')}
-              className={btnClass}
-              disabled={!draft || !pokemonClipboard}
-              title={t('pastePokemon')}
-              type="button"
-              onClick={onPastePokemon}
-            >
-              <ClipboardPaste aria-hidden="true" size={16} />
-            </button>
-          </div>
-          <PokemonTraitControls
-            alpha={draft?.cosmetic.alpha ?? false}
-            disabled={!draft}
-            shiny={draft?.summary.shiny ?? false}
-            supportsAlpha={alphaSupported}
-            t={t}
-            onAlphaChange={(value) => updateTrait('alpha', value)}
-            onShinyChange={(value) => updateTrait('shiny', value)}
-          />
-        </div>
-      </div>
+      <PokemonEditorHeader
+        draft={draft}
+        pokemonClipboard={pokemonClipboard}
+        saveGameVersion={saveGameVersion}
+        selectedSlotId={selectedSlotId}
+        sessionId={sessionId}
+        setDraft={setDraft}
+        t={t}
+        onCopyPokemon={onCopyPokemon}
+        onPastePokemon={onPastePokemon}
+        onShinyChange={onShinyChange}
+      />
       <EditorTabs activeTab={activeTab} t={t} onChange={onActiveTabChange} />
       <PokemonEditor
         activeTab={activeTab}
@@ -96,6 +53,7 @@ export const PokemonEditorPanel = memo(function PokemonEditorPanel({
         draft={draft}
         language={language}
         saveGameVersion={saveGameVersion}
+        saveGeneration={saveGeneration}
         saveTrainer={saveTrainer}
         selectedSlotId={selectedSlotId}
         selectedLegality={selectedLegality}

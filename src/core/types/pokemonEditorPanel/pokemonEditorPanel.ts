@@ -27,8 +27,10 @@ export type PokemonEditorPanelProps = {
   onOpenTypeChart?: (typeId: number) => void
   onPastePokemon: () => void
   onSpeciesChange: (species: number, speciesName: string) => void
+  onShinyChange: (shiny: boolean) => Promise<PokemonDetail | null>
   pokemonClipboard: PokemonDetail | null
   saveGameVersion: number
+  saveGeneration: number
   saveTrainer: TrainerInfo | null
   selectedSlotId: string | null
   selectedLegality: SlotLegalityState | null

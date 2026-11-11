@@ -71,6 +71,7 @@ export function buildSaveWorkspaceResult(input: SaveWorkspaceResultInput) {
       setDatabaseView: input.commands.changeDatabaseView,
       setDraft: input.selection.setDraft,
       setDraftForm: input.selection.changeDraftForm,
+      setDraftShiny: input.selection.changeDraftShiny,
       setDraftSpecies: input.selection.changeDraftSpecies,
       updateSelectedLegality: input.selection.updateSelectedLegality,
       setSaveView: input.ui.setSaveView,

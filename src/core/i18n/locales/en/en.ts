@@ -79,7 +79,19 @@ export const en = {
   friendshipShort: 'OT Fr',
   game: 'Game',
   gender: 'Gender',
+  genderMale: 'Male',
+  genderFemale: 'Female',
+  genderless: 'Genderless',
   genderFromDvsHint: 'In Gen 1-2 the gender comes from the Attack DV.',
+  handlingTrainerUnavailable: 'Unavailable',
+  handlingTrainerUnsupportedHint:
+    'Gen 1-5 saves only store the original trainer (OT). Handling Trainer (HT) and the OT/HT selector are supported from Gen 6 onward.',
+  shinyUpdating: 'Updating shiny state…',
+  shinyGenderChangedHint:
+    'Making this Pokémon shiny changed its gender to {gender}. In Gen 1-2, both depend on DVs.',
+  shinyPreviewFailed: 'Could not change the shiny state. Try again.',
+  shinyPreviewChanged:
+    'The Pokémon changed while calculating its shiny state. Try again.',
   reroll: 'Reroll',
   saveLanguageInferredHint:
     "Gen 1-3 saves don't store their language. pkmedit detects it and remembers your choice for this file; a change applies when you reopen or export it.",

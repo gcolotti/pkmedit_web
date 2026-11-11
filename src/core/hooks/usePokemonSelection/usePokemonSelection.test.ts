@@ -107,7 +107,9 @@ function makeDetail(overrides: Partial<PokemonDetail> = {}): PokemonDetail {
   } as unknown as PokemonDetail
 }
 
-function renderSelection(api: { previewPokemonUpdate: ReturnType<typeof vi.fn> }) {
+function renderSelection(api: {
+  previewPokemonUpdate: ReturnType<typeof vi.fn>
+}) {
   return renderHook(() =>
     usePokemonSelection(
       api as never,
@@ -134,7 +136,11 @@ describe('usePokemonSelection legality recheck', () => {
       previewPokemonUpdate: vi.fn().mockResolvedValue(
         makeDetail({
           legality: newReport,
-          summary: { ...makeDetail().summary, legal: false, legalSeverity: 'error' },
+          summary: {
+            ...makeDetail().summary,
+            legal: false,
+            legalSeverity: 'error',
+          },
         }),
       ),
     }
@@ -203,5 +209,169 @@ describe('usePokemonSelection legality recheck', () => {
 
     expect(useDraftStore.getState().pokemonLegality.a.report).toEqual(oldReport)
     expect(useDraftStore.getState().pokemonLegality.a.status).toBe('stale')
+  })
+})
+
+describe('usePokemonSelection shiny preview', () => {
+  const female = () => {
+    const detail = makeDetail({ effortKind: 'statExp' })
+    detail.summary = {
+      ...detail.summary,
+      species: 158,
+      speciesName: 'Totodile',
+      gender: 1,
+    }
+    detail.main = { ...detail.main, gender: 1, pid: 0 }
+    return detail
+  }
+  const shinyMale = () => {
+    const detail = female()
+    detail.summary = { ...detail.summary, shiny: true, gender: 0 }
+    detail.main.gender = 0
+    detail.ivs = { hp: 0, atk: 2, def: 10, spa: 10, spd: 10, spe: 10 }
+    return detail
+  }
+
+  beforeEach(() => {
+    useDraftStore.getState().resetDrafts()
+    useDraftStore.setState({
+      baseDetails: { a: female() },
+      pokemonDrafts: { a: female() },
+    })
+    useDraftStore
+      .getState()
+      .setReplacementDraft('a', { dataBase64: 'original-encounter' })
+  })
+
+  it('applies the actual shiny DVs and gender before export without an inconsistent optimistic draft', async () => {
+    let resolvePreview: (detail: PokemonDetail) => void = () => {}
+    const api = {
+      previewPokemonUpdate: vi.fn(
+        () =>
+          new Promise<PokemonDetail>((resolve) => {
+            resolvePreview = resolve
+          }),
+      ),
+    }
+    const { result } = renderSelection(api)
+
+    const pending = result.current.changeDraftShiny(true)
+    expect(useDraftStore.getState().pokemonDrafts.a.summary).toMatchObject({
+      shiny: false,
+      gender: 1,
+    })
+    expect(useDraftStore.getState().replacementDrafts.a).toBeDefined()
+    expect(api.previewPokemonUpdate).toHaveBeenCalledWith(
+      'ses-1',
+      'a',
+      expect.objectContaining({
+        shiny: true,
+        species: 158,
+        ivs: female().ivs,
+      }),
+    )
+
+    const normalized = shinyMale()
+    await act(async () => {
+      resolvePreview(normalized)
+      expect(await pending).toEqual(normalized)
+    })
+
+    const state = useDraftStore.getState()
+    expect(state.pokemonDrafts.a).toEqual(normalized)
+    expect(state.pokemonDrafts.a.main.gender).toBe(0)
+    expect(state.pokemonDrafts.a.ivs.atk).toBe(2)
+    expect(state.replacementDrafts.a).toBeUndefined()
+    expect(state.pokemonLegality.a.status).toBe('fresh')
+    expect(state.baseDetails.a.summary.gender).toBe(1)
+  })
+
+  it('also normalizes the DVs when disabling shiny', async () => {
+    const original = shinyMale()
+    useDraftStore.setState({ pokemonDrafts: { a: original } })
+    const normalized = structuredClone(original)
+    normalized.summary.shiny = false
+    normalized.ivs.spe = 11
+    const api = { previewPokemonUpdate: vi.fn().mockResolvedValue(normalized) }
+    const { result } = renderSelection(api)
+
+    await act(async () => {
+      await result.current.changeDraftShiny(false)
+    })
+
+    expect(api.previewPokemonUpdate).toHaveBeenCalledWith(
+      'ses-1',
+      'a',
+      expect.objectContaining({ shiny: false }),
+    )
+    expect(useDraftStore.getState().pokemonDrafts.a).toEqual(normalized)
+  })
+
+  it('keeps the original draft and encounter bytes when the preview fails', async () => {
+    const original = useDraftStore.getState().pokemonDrafts.a
+    const api = {
+      previewPokemonUpdate: vi
+        .fn()
+        .mockRejectedValue(new Error('Network unavailable')),
+    }
+    const { result } = renderSelection(api)
+
+    await expect(result.current.changeDraftShiny(true)).rejects.toThrow(
+      'Network unavailable',
+    )
+
+    expect(useDraftStore.getState().pokemonDrafts.a).toEqual(original)
+    expect(useDraftStore.getState().replacementDrafts.a).toBeDefined()
+  })
+
+  it('does not overwrite edits made while the shiny preview is pending', async () => {
+    let resolvePreview: (detail: PokemonDetail) => void = () => {}
+    const api = {
+      previewPokemonUpdate: vi.fn(
+        () =>
+          new Promise<PokemonDetail>((resolve) => {
+            resolvePreview = resolve
+          }),
+      ),
+    }
+    const { result } = renderSelection(api)
+    const pending = result.current.changeDraftShiny(true)
+    act(() => {
+      result.current.setDraft((current) =>
+        current
+          ? { ...current, main: { ...current.main, nickname: 'New nickname' } }
+          : current,
+      )
+    })
+    await act(async () => {
+      resolvePreview(shinyMale())
+      expect(await pending).toBeNull()
+    })
+
+    const draft = useDraftStore.getState().pokemonDrafts.a
+    expect(draft.main.nickname).toBe('New nickname')
+    expect(draft.summary).toMatchObject({ shiny: false, gender: 1 })
+  })
+
+  it('does not restore a draft after the workspace is reset during the preview', async () => {
+    let resolvePreview: (detail: PokemonDetail) => void = () => {}
+    const api = {
+      previewPokemonUpdate: vi.fn(
+        () =>
+          new Promise<PokemonDetail>((resolve) => {
+            resolvePreview = resolve
+          }),
+      ),
+    }
+    const { result } = renderSelection(api)
+    const pending = result.current.changeDraftShiny(true)
+    act(() => {
+      useDraftStore.getState().resetDrafts()
+    })
+    await act(async () => {
+      resolvePreview(shinyMale())
+      expect(await pending).toBeNull()
+    })
+    expect(useDraftStore.getState().pokemonDrafts).toEqual({})
   })
 })

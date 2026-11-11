@@ -105,7 +105,7 @@ export function DatabasePreviewPanel({
         </div>
         <PreviewDetails details={details} />
         {pokemon ? (
-          <PokemonHeaderIdentity slot={pokemon.summary} t={t} />
+          <PokemonHeaderIdentity showGender slot={pokemon.summary} t={t} />
         ) : null}
         <MysteryGiftApplyPanel
           applyDisabled={applyDisabled}

@@ -87,7 +87,20 @@ export const ja = {
   friendshipShort: 'OT\u306a\u3064\u304d',
   game: '\u30b2\u30fc\u30e0',
   gender: 'Gender',
+  genderMale: 'オス',
+  genderFemale: 'メス',
+  genderless: '性別不明',
   genderFromDvsHint: '第1〜2世代では性別は攻撃の個体値で決まります。',
+  handlingTrainerUnavailable: '非対応',
+  handlingTrainerUnsupportedHint:
+    '第1〜5世代のセーブでは親（OT）のみ保存されます。ハンドリングトレーナー（HT）とOT/HTの切り替えは第6世代以降に対応しています。',
+  shinyUpdating: '色違いの状態を更新しています…',
+  shinyGenderChangedHint:
+    '色違いにしたため、性別が{gender}に変わりました。第1〜2世代では、どちらも個体値で決まります。',
+  shinyPreviewFailed:
+    '色違いの状態を変更できませんでした。もう一度お試しください。',
+  shinyPreviewChanged:
+    '色違いの状態を計算中にポケモンが変更されました。もう一度お試しください。',
   reroll: 'Reroll',
   saveLanguageInferredHint:
     '第1〜3世代のセーブには言語が保存されません。pkmeditが推定し、このファイルで選んだ言語を記憶します。変更は再度開くかエクスポートした時に適用されます。',

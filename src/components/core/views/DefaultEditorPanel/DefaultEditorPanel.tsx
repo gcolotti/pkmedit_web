@@ -55,6 +55,7 @@ export function DefaultEditorPanel({
       pokemonClipboard={state.pokemonClipboard}
       pokemonEditorTab={pokemonEditorTab}
       saveGameVersion={saveGameVersion}
+      saveGeneration={state.summary?.generation ?? 0}
       saveTrainer={trainer.current}
       saveView={state.saveView}
       selectedLegality={state.selectedLegality}
@@ -108,6 +109,7 @@ export function DefaultEditorPanel({
       onQueueMetDateFixerDraft={actions.queueMetDateFixerDraft}
       onSaveViewChange={actions.setSaveView}
       onSpeciesChange={(sp, name) => void actions.setDraftSpecies(sp, name)}
+      onShinyChange={actions.setDraftShiny}
       onTrainerChange={trainer.onChange}
     />
   )

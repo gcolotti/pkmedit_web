@@ -43,8 +43,10 @@ export function EditorPanel({
   pokemonEditorTab,
   pokemonClipboard,
   saveGameVersion,
+  saveGeneration,
   saveTrainer,
   onSpeciesChange,
+  onShinyChange,
   onTrainerChange,
   selectedSlotId,
   selectedLegality,
@@ -112,6 +114,7 @@ export function EditorPanel({
         draft={draft}
         language={language}
         saveGameVersion={saveGameVersion}
+        saveGeneration={saveGeneration}
         saveTrainer={saveTrainer}
         selectedSlotId={selectedSlotId}
         selectedLegality={selectedLegality}
@@ -131,6 +134,7 @@ export function EditorPanel({
         pokemonClipboard={pokemonClipboard}
         onFormChange={onFormChange}
         onSpeciesChange={onSpeciesChange}
+        onShinyChange={onShinyChange}
       />
     </aside>
   )

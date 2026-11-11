@@ -6,11 +6,13 @@ const fieldClassName = 'field h-9 min-w-0 px-2 py-1 text-sm font-bold'
 const labelClassName = 'label truncate text-[0.65rem] leading-none'
 
 export function DetailsTrainerIdentity({
+  handlingTrainerSupported,
   onHandlingTrainerNameChange,
   onTrainerChange,
   t,
   trainer,
 }: {
+  handlingTrainerSupported: boolean
   onHandlingTrainerNameChange: (name: string) => void
   onTrainerChange: (trainer: PokemonTrainer) => void
   t: Translator
@@ -38,19 +40,41 @@ export function DetailsTrainerIdentity({
         />
       </label>
       <label className="grid min-w-0 gap-1">
-        <span className={`${labelClassName}${htIssue.labelClassName}`}>
+        <span
+          className={`${labelClassName}${handlingTrainerSupported ? htIssue.labelClassName : ''}`}
+        >
           {t('ht')}
         </span>
         <input
-          aria-invalid={htIssue.invalid || undefined}
-          className={`${fieldClassName}${htIssue.fieldClassName}`}
-          placeholder={t('none')}
-          value={trainer.handlingTrainerName}
+          aria-invalid={
+            (handlingTrainerSupported && htIssue.invalid) || undefined
+          }
+          className={`${fieldClassName} disabled:cursor-not-allowed disabled:opacity-60${handlingTrainerSupported ? htIssue.fieldClassName : ''}`}
+          disabled={!handlingTrainerSupported}
+          placeholder={
+            handlingTrainerSupported
+              ? t('none')
+              : t('handlingTrainerUnavailable')
+          }
+          title={
+            handlingTrainerSupported
+              ? undefined
+              : t('handlingTrainerUnsupportedHint')
+          }
+          value={handlingTrainerSupported ? trainer.handlingTrainerName : ''}
           onChange={(event) =>
             onHandlingTrainerNameChange(event.currentTarget.value)
           }
         />
       </label>
+      {!handlingTrainerSupported ? (
+        <p
+          className="text-xs text-stone-500 dark:text-stone-400 sm:col-span-2"
+          role="note"
+        >
+          {t('handlingTrainerUnsupportedHint')}
+        </p>
+      ) : null}
     </div>
   )
 }

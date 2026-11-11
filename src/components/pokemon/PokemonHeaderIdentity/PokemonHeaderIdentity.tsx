@@ -9,12 +9,14 @@ import { SpriteImage } from '../../ui/SpriteImage/SpriteImage'
 export function PokemonHeaderIdentity({
   compact = false,
   endAdornment,
+  showGender = false,
   slot,
   suffix,
   t,
 }: {
   compact?: boolean
   endAdornment?: ReactNode
+  showGender?: boolean
   slot: PokemonSummary | null
   suffix?: string
   t: Translator
@@ -37,6 +39,27 @@ export function PokemonHeaderIdentity({
     )
   }
 
+  const gender =
+    slot.gender === 0
+      ? {
+          symbol: '♂',
+          label: t('genderMale'),
+          className: 'text-sky-600 dark:text-sky-400',
+        }
+      : slot.gender === 1
+        ? {
+            symbol: '♀',
+            label: t('genderFemale'),
+            className: 'text-pink-600 dark:text-pink-400',
+          }
+        : slot.gender === 2
+          ? {
+              symbol: '—',
+              label: t('genderless'),
+              className: 'text-stone-500 dark:text-stone-300/75',
+            }
+          : null
+
   return (
     <div className="flex min-w-0 items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-2">
@@ -51,11 +74,21 @@ export function PokemonHeaderIdentity({
           />
         </span>
         <h2
-          className={`${compact ? 'text-lg' : 'text-xl'} min-w-0 truncate font-black`}
+          className={`${compact ? 'text-lg' : 'text-xl'} flex min-w-0 items-center gap-1 font-black`}
         >
-          {slot.speciesName}
+          <span className="truncate">{slot.speciesName}</span>
+          {showGender && gender ? (
+            <span
+              aria-label={gender.label}
+              className={`shrink-0 ${gender.className}`}
+              role="img"
+              title={gender.label}
+            >
+              {gender.symbol}
+            </span>
+          ) : null}
           {suffix ? (
-            <span className="ml-1 text-stone-500 dark:text-stone-300/75">
+            <span className="shrink-0 text-stone-500 dark:text-stone-300/75">
               {suffix}
             </span>
           ) : null}

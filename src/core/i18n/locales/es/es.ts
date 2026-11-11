@@ -80,7 +80,19 @@ export const es = {
   friendshipShort: 'Am. OT',
   game: 'Juego',
   gender: 'Género',
+  genderMale: 'Macho',
+  genderFemale: 'Hembra',
+  genderless: 'Sin género',
   genderFromDvsHint: 'En Gen 1-2 el género sale del DV de Ataque.',
+  handlingTrainerUnavailable: 'No disponible',
+  handlingTrainerUnsupportedHint:
+    'Las partidas de Gen 1-5 solo guardan el entrenador original (OT). El entrenador de manejo (HT) y el selector OT/HT se admiten a partir de Gen 6.',
+  shinyUpdating: 'Actualizando estado shiny…',
+  shinyGenderChangedHint:
+    'Al activar shiny, el género cambió a {gender}. En Gen 1-2, ambos dependen de los DVs.',
+  shinyPreviewFailed: 'No se pudo cambiar el estado shiny. Intentá de nuevo.',
+  shinyPreviewChanged:
+    'El Pokémon cambió mientras se calculaba su estado shiny. Intentá de nuevo.',
   reroll: 'Reroll',
   saveLanguageInferredHint:
     'Las partidas de Gen 1-3 no guardan el idioma. pkmedit lo detecta y recuerda lo que elijas para este archivo; el cambio se aplica al reabrirla o exportarla.',

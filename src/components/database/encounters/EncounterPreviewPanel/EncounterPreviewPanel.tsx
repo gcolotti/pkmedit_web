@@ -46,6 +46,7 @@ export function EncounterPreviewPanel({
     <div className="mt-5 grid gap-4">
       <PokemonHeaderIdentity
         compact
+        showGender
         endAdornment={
           <button
             aria-label={t('closePreview')}

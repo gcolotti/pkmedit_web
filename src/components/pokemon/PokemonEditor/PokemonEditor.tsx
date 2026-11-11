@@ -31,6 +31,7 @@ export function PokemonEditor({
   onOpenTypeChart,
   onSpeciesChange,
   saveGameVersion,
+  saveGeneration,
   saveTrainer,
   selectedSlotId,
   selectedLegality,
@@ -120,6 +121,7 @@ export function PokemonEditor({
         {activeTab === 'details' && (
           <DetailsGroup
             cosmetic={draft.cosmetic}
+            handlingTrainerSupported={saveGeneration >= 6}
             languageCatalog={draft.contextCatalogs.languages}
             saveTrainerLanguage={saveTrainer?.language ?? null}
             t={t}

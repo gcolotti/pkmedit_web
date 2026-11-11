@@ -49,11 +49,87 @@ const baseCosmetic: PokemonCosmetic = {
 }
 
 describe('DetailsGroup', () => {
+  it('prevents unsupported HT edits while keeping the OT editable for Gen 1-5 saves', async () => {
+    const onTrainerChange = vi.fn()
+    render(
+      <FieldIssueProvider paths={new Set()}>
+        <DetailsGroup
+          handlingTrainerSupported={false}
+          cosmetic={baseCosmetic}
+          languageCatalog={languageCatalog}
+          saveTrainerLanguage={2}
+          t={t}
+          trainer={baseTrainer}
+          onCosmeticChange={() => {}}
+          onOpenAdvanced={() => {}}
+          onTrainerChange={onTrainerChange}
+        />
+      </FieldIssueProvider>,
+    )
+
+    expect(screen.getByRole('textbox', { name: 'ht' })).toBeDisabled()
+    expect(screen.getByRole('textbox', { name: 'ht' })).toHaveAttribute(
+      'placeholder',
+      'handlingTrainerUnavailable',
+    )
+    expect(screen.getByRole('note')).toHaveTextContent(
+      'handlingTrainerUnsupportedHint',
+    )
+    expect(
+      screen.getByRole('button', { name: 'currentHandler: ot' }),
+    ).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'currentHandler: ht' }),
+    ).toBeDisabled()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'currentHandler: ht' }),
+    )
+    expect(onTrainerChange).not.toHaveBeenCalled()
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'ot' }), {
+      target: { value: 'Guille' },
+    })
+    expect(onTrainerChange).toHaveBeenLastCalledWith({
+      ...baseTrainer,
+      originalTrainerName: 'Guille',
+      handlingTrainerLanguage: 0,
+    })
+  })
+
+  it('does not display stale HT draft values as stored fields in an unsupported format', () => {
+    render(
+      <FieldIssueProvider paths={new Set()}>
+        <DetailsGroup
+          handlingTrainerSupported={false}
+          cosmetic={baseCosmetic}
+          languageCatalog={languageCatalog}
+          saveTrainerLanguage={2}
+          t={t}
+          trainer={{
+            ...baseTrainer,
+            handlingTrainerName: 'Guille',
+            currentHandler: 1,
+          }}
+          onCosmeticChange={() => {}}
+          onOpenAdvanced={() => {}}
+          onTrainerChange={() => {}}
+        />
+      </FieldIssueProvider>,
+    )
+    expect(screen.getByRole('textbox', { name: 'ht' })).toHaveValue('')
+    expect(
+      screen.getByRole('button', { name: 'currentHandler: ot' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByLabelText('htLanguage')).toHaveValue('0')
+    expect(screen.queryByText('htFriendship')).not.toBeInTheDocument()
+  })
+
   it('renders the section titles and the Advanced button', () => {
     const onOpenAdvanced = vi.fn()
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={2}
@@ -78,6 +154,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={2}
@@ -100,6 +177,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={2}
@@ -124,6 +202,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={1}
@@ -150,6 +229,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={1}
@@ -177,6 +257,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={2}
@@ -197,6 +278,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={2}
@@ -222,6 +304,7 @@ describe('DetailsGroup', () => {
     render(
       <FieldIssueProvider paths={new Set()}>
         <DetailsGroup
+          handlingTrainerSupported
           cosmetic={baseCosmetic}
           languageCatalog={languageCatalog}
           saveTrainerLanguage={2}

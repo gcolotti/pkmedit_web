@@ -12,6 +12,7 @@ import {
   markSelectedLegalityStale,
   writeSelectedLegality,
 } from './pokemonSelectionLegalityCache'
+import { previewShinyEdit } from './pokemonSelectionShinyEdit'
 import { previewSummaryEdit } from './pokemonSelectionSummaryEdit'
 
 export function usePokemonSelection(
@@ -144,6 +145,8 @@ export function usePokemonSelection(
     setDraft,
     changeDraftSpecies,
     changeDraftForm,
+    changeDraftShiny: (shiny: boolean) =>
+      previewShinyEdit({ ...summaryEditBase(), shiny }),
     recheckSelectedLegality,
     updateSelectedLegality,
   }

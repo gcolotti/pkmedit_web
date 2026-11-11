@@ -25,6 +25,7 @@ export type PokemonEditorProps = {
   onOpenTypeChart?: (typeId: number) => void
   onSpeciesChange: (species: number, speciesName: string) => void
   saveGameVersion: number
+  saveGeneration: number
   saveTrainer: TrainerInfo | null
   selectedSlotId: string | null
   selectedLegality: SlotLegalityState | null

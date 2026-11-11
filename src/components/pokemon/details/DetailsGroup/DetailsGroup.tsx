@@ -23,6 +23,7 @@ const sectionTitleClassName = 'label text-[0.7rem]'
 
 export function DetailsGroup({
   cosmetic,
+  handlingTrainerSupported,
   languageCatalog,
   onCosmeticChange,
   onOpenAdvanced,
@@ -32,6 +33,7 @@ export function DetailsGroup({
   trainer,
 }: {
   cosmetic: PokemonCosmetic
+  handlingTrainerSupported: boolean
   languageCatalog: CatalogEntry[]
   onCosmeticChange: (cosmetic: PokemonCosmetic) => void
   onOpenAdvanced: () => void
@@ -40,7 +42,8 @@ export function DetailsGroup({
   t: Translator
   trainer: PokemonTrainer
 }) {
-  const hasHandler = trainer.handlingTrainerName.trim().length > 0
+  const hasHandler =
+    handlingTrainerSupported && trainer.handlingTrainerName.trim().length > 0
   const effectiveHtLanguage = getEffectiveHandlingTrainerLanguage(
     trainer,
     saveTrainerLanguage,
@@ -70,19 +73,23 @@ export function DetailsGroup({
       <div className={sectionClassName}>
         <div className={sectionTitleClassName}>{t('trainerIdentity')}</div>
         <DetailsTrainerIdentity
+          handlingTrainerSupported={handlingTrainerSupported}
           t={t}
           trainer={trainer}
           onHandlingTrainerNameChange={handleHandlingTrainerNameChange}
           onTrainerChange={handleTrainerChange}
         />
 
-        <div className="grid grid-cols-3 items-end gap-2">
-          <DetailsHtLanguage
-            languageCatalog={languageCatalog}
-            t={t}
-            value={effectiveHtLanguage}
-          />
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="grid min-w-28 flex-1">
+            <DetailsHtLanguage
+              languageCatalog={languageCatalog}
+              t={t}
+              value={handlingTrainerSupported ? effectiveHtLanguage : 0}
+            />
+          </div>
           <DetailsCurrentHandler
+            disabled={!handlingTrainerSupported}
             hasHandler={hasHandler}
             t={t}
             trainer={trainer}
