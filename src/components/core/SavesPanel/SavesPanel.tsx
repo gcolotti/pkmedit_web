@@ -48,6 +48,9 @@ export function SavesPanel({
 }) {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
+  // Hidden for GB/GBA/DS/3DS saves: a renamed ZIP breaks them in-game.
+  const zipExport = summary?.supportsZipExport ?? false
+
   return (
     <aside className="glass-panel rounded-lg p-4 xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain">
       <input
@@ -100,7 +103,7 @@ export function SavesPanel({
       <SummaryPanel summary={summary} t={t} />
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button
-          className="btn btn-primary"
+          className={`btn btn-primary ${zipExport ? '' : 'col-span-2'}`}
           disabled={!summary}
           type="button"
           onClick={onWrite}
@@ -108,15 +111,17 @@ export function SavesPanel({
           <Download size={16} />
           {t('export')}
         </button>
-        <button
-          className="btn btn-primary"
-          disabled={!summary}
-          type="button"
-          onClick={onWriteZip}
-        >
-          <Archive size={16} />
-          {t('exportZip')}
-        </button>
+        {zipExport && (
+          <button
+            className="btn btn-primary"
+            disabled={!summary}
+            type="button"
+            onClick={onWriteZip}
+          >
+            <Archive size={16} />
+            {t('exportZip')}
+          </button>
+        )}
       </div>
       <DraftChangesPanel
         allowIllegalChanges={allowIllegalChanges}

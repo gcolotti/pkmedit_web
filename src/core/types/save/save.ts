@@ -27,6 +27,8 @@ export type SaveSummary = {
   edited: boolean
   saveExtension: string
   usesZipContainer: boolean
+  // JKSV ZIP container: only Switch games can load it.
+  supportsZipExport: boolean
 }
 
 export type BoxSummary = {
