@@ -33,6 +33,11 @@ The Vite base path is inferred from `GITHUB_REPOSITORY` during Actions builds,
 so `gcolotti/pkmedit_web` is published under `/pkmedit_web/`. If you need a
 custom base path, set `VITE_BASE_PATH` before running `npm run build`.
 
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Pokémon editing: database gender, shiny and OT/HT](docs/pokemon-editing.md)
+
 ## Scripts
 
 | Command                     | What it does                                                  |
@@ -42,6 +47,9 @@ custom base path, set `VITE_BASE_PATH` before running `npm run build`.
 | `npm run preview`           | Serve the production build locally                            |
 | `npm run type-check`        | `tsc -b` across `tsconfig.app.json` + `tsconfig.node.json`    |
 | `npm run lint`              | ESLint with `--max-warnings 0`                                |
+| `npm test`                  | Run the Vitest suite once                                     |
+| `npm run test:watch`        | Run Vitest in watch mode                                      |
+| `npm run test:coverage`     | Run Vitest with V8 coverage                                   |
 | `npm run format`            | Prettier write                                                |
 | `npm run audit:item-assets` | Sanity-check item sprite coverage in `public/assets/items/`   |
 
