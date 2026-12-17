@@ -220,7 +220,9 @@ describe('requestBlob', () => {
       ),
     )
     const blob = await requestBlob(baseUrl, 'en', path)
-    expect(blob).toBeInstanceOf(Blob)
+    // Fetch and jsdom can use different Blob constructors.
+    expect(blob.type).toBe('application/octet-stream')
+    expect(await blob.text()).toBe('hello')
     expect(blob.size).toBe(5)
   })
 
